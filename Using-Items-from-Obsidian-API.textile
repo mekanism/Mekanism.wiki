@@ -1,0 +1,46 @@
+*Introduction*
+Hello, and welcome to an Obsidian Ingots API tutorial. In this lesson you will learn to grab an item using Obsidian API, and use them in your own mod. This tutorial's level is considered _beginner_. In other words, you should be able to follow along without much previous coding experience.
+
+*Getting Started*
+By now you should have the Obsidian API installed in your MCP workspace. Simply drag the unpacked 'obsidian' folder into your eclipse window's package panel, inside of Minecraft/common/. You SHOULD have no compile errors, if you do, you installed the API wrong.
+
+Alright. By now, you should have some kind of item or block in your mod. You should be loading it in init(), coding something like:
+
+<pre><code>public static Block BlockRefinedObsidian;
+
+@Init
+public void init(FMLInitializationEvent event) {
+     BlockRefinedObsidian = new Block(240).setBlockName("BlockRefinedObsidian");
+}</code></pre>
+
+Pretty simple. Now, say that you want this block to be ignored if Obsidian Ingots is installed. You're going to want to use FML's 'Loader' for that.
+
+<pre><code>if(!Loader.isModLoaded("ObsidianIngots") {
+     BlockRefinedObsidian = new Block(240).setBlockName("BlockRefinedObsidian");
+}</code></pre>
+
+Alright! Now, your block will ONLY load if Obsidian Ingots is not installed. The next step will be to have it redirect to Obsidian Ingots' Refined Obsidian otherwise. Here is where Obsidian API comes in handy! Go ahead and open up the class 'ItemRetriever' inside of the API. Inside, you should see an extensive javadoc and one method -- getItem(). Don't be deceived, this can return both items and blocks. However, in order to get the object you need, you need to use a proper identifier.
+
+Identifiers are fairly simple to understand. All follow the same form -- the full name of the item or block with proper caps, but no space. In other words, Enriched Alloy would become 'EnrichedAlloy,' and Refined Obsidian would become 'RefinedObsidian.' Once using the method, it will return an ItemStack with exactly one of the object you need.
+
+For example, if you wanted to grab an Obsidian Ingot out of the API, you would do the following:
+
+<pre><code>ItemStack itemObsidianDust = ItemRetriever.getItem("ObsidianDust");</code></pre>
+
+If you want to get the object as just an item or block, you would use something like:
+
+<pre><code>Item itemObsidianDust = ItemRetriever.getItem("ObsidianDust").getItem();</code></pre>
+
+Now, looking at the code we produced earlier, here is how it would look:
+
+<pre><code>if(!Loader.isModLoaded("ObsidianIngots") {
+     BlockRefinedObsidian = new Block(240).setBlockName("BlockRefinedObsidian");
+}
+else {
+     BlockRefinedObsidian = ItemRetriever.getItem("RefinedObsidian").getItem();
+}</code></pre>
+
+*Conclusion*
+By now you should have the knowledge required to use items with the Obsidian API. You should know how to use an identifier and use ItemRetriever, and you should know how to have your mod check if Obsidian Ingots is loaded before registering a block. That's it!
+
+*-aidancbrady*
