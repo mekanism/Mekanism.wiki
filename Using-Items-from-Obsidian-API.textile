@@ -41,6 +41,6 @@ else {
 }</code></pre>
 
 *Conclusion*
-By now you should have the knowledge required to use items with the Obsidian API. You should know how to use an identifier and use ItemRetriever, and you should know how to have your mod check if Obsidian Ingots is loaded before registering a block. That's it!
+By now you should have the knowledge required to use items with the Obsidian API. You should know how to use both an identifier and ItemRetriever, and you should know how to have your mod check if Obsidian Ingots is loaded before registering a block. That's it!
 
 *-aidancbrady*
