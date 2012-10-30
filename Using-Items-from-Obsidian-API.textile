@@ -1,5 +1,5 @@
 *Introduction*
-Hello, and welcome to an Obsidian Ingots API tutorial. In this lesson you will learn to grab an item using Obsidian API, and use them in your own mod. This tutorial's level is considered _beginner_. In other words, you should be able to follow along without much previous coding experience.
+Hello, and welcome to an Obsidian Ingots API tutorial. In this lesson you will learn to grab an item using Obsidian API, and use it in your own mod. This tutorial's level is considered _beginner_. In other words, you should be able to follow along without much previous coding experience.
 
 *Getting Started*
 By now you should have the Obsidian API installed in your MCP workspace. Simply drag the unpacked 'obsidian' folder into your eclipse window's package panel, inside of Minecraft/common/. You SHOULD have no compile errors, if you do, you installed the API wrong.
