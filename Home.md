@@ -1,1 +1,1 @@
-Welcome to the Obsidian-Ingots wiki!
+Welcome to the Mekanism wiki!
