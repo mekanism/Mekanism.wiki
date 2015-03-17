@@ -1,4 +1,4 @@
-Hey! If you're visiting this page, I'm assuming you're another mod developer attempting to add some recipes to the Mekanism recipe list. The following will be an explanation of how to do so by means of Forge's Inter-Mod Communications (IMC) system.
+Hey! If you're visiting this page, I'm assuming you're a mod developer attempting to add some recipes to the Mekanism recipe list. The following will be an explanation of how to do so by means of Forge's Inter-Mod Communications (IMC) system.
 
 ### Overview
 I attempted to make recipe additions as simple and clean as possible. Because all data transfer is done via NBT in IMC, you will need to create a single NBTTagCompound that contains all data for both the inputs and outputs for every recipe you add. When creating this tag, you need to use explicit keys when defining input/output components. All these keys will be listed below.
