@@ -1,3 +1,5 @@
+**NOTE: THIS IS EXTREMELY OUTDATED. THIS WILL NOT APPLY TO YOU UNLESS YOU ARE USING A VERY OLD VERSION OF MEKANISM OR OBSIDIAN INGOTS.**
+
 *Introduction*
 Hello, and welcome to an Obsidian Ingots API tutorial. In this lesson you will learn to grab an item using Obsidian API, and use it in your own mod. This tutorial's level is considered _beginner_. In other words, you should be able to follow along without much previous coding experience.
 
