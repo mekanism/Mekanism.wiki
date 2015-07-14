@@ -121,6 +121,9 @@ FMLInterModComms.sendMessage("Mekanism", "PressurizedReactionChamberRecipe", rec
 
 This snippet of code will send a Pressurized Reaction Chamber Recipe to Mekanism that takes 1000 lava, 1000 oxygen and a block of cobblestone and creates 1000 hydrogen and a diamond. Of course, all the values used in this example can be changed.
 
+### Removing a recipe (v8.1.6 or later)
+Recipe removal is super easy, too.  For the recipe you want to remove, use the same process as above, but simply append "Remove" to the beginning of the message key.  For example, if I wanted to remove an Enrichment Chamber recipe, the key would be "RemoveEnrichmentChamberRecipe" (alongside with the NBT-packaged data representing the input and output).
+
 ### Conclusion
 Hopefully this explained in enough detail how to interact with Mekanism recipes by means of IMC messages. Please let me know if there are any issues with this page, I will update it as soon as I can if there are.
 
