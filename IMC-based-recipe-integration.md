@@ -136,12 +136,13 @@ itemTag.setTag("itemstack", machineStack.writeToNBT(new NBTTagCompound());
 
 *Note that you can retrieve ItemStacks of Mekanism items and blocks through the handy "ItemRetriever" class in the MDK package.*
 
-It is also possible to define an item or block simply by using its in-game name (with an optional metadata value as well). Below is an example of this, referencing the Osmium Compressor ('MachineBlock', metadata value of 1):
+It is also possible to define an item or block simply by using its in-game name (with an optional metadata and amount value as well). Below is an example of this, referencing the Osmium Compressor ('MachineBlock', metadata value of 1):
 
 ```java
 NBTTagCompound itemTag = new NBTTagCompound();
 itemTag.setString("blockname", "Mekanism:MachineBlock");
 itemTag.setInteger("meta", 1);
+itemTag.setInteger("amount", 1); //This is unnecessary in this case, purely for example purposes
 ```
 
 *If you wish to define an item, simply replace "blockname" with "itemname".*
@@ -153,6 +154,49 @@ FMLInterModComms.sendMessage("Mekanism", "RemoveMekanismRecipes", itemTag);
 ```
 
 ### Adding a crafting recipe
+Mekanism supports the use of IMC to add special shaped and shapeless Mekanism recipes to the recipe list.  Special recipes are used to transfer energy and other data between crafting inputs and results; if this doesn't apply to your item or block, simply using default Minecraft crafting should work fine.  However, if your item needs this functionality in its recipes, this tool could come in handy!
+
+Unlike the removal of recipes, adding Mekanism recipes to the recipe list is a bit more complex.  You will be required to obtain ItemStack instances of all the inputs and the output of the recipe beforehand - I suggest using my "ItemRetriever" tool in the MDK package.  You also will need to specify whether or not you are adding a shaped or shapeless crafting recipe; the processes for adding each are slightly different.  If you do something wrong, I've added a good few descriptive error printouts to the parsing algorithms that you can read in the console.
+
+**Shaped recipes:**
+These can appear to be fairly complicated to add, but ultimately follow Minecraft's internal crafting structure - they're just in NBT form.  The first (and easiest) step is to write the recipe's crafting result ItemStack to an NBTCompoundTag with a key of "result".  The next step is to create the recipe's input list, which is done with the use of an NBTTagList.  As this is a rather complicated process, the rest of this process will be documented via an example.  Above the example is the a vanilla registration of the corresponding recipe.
+
+In this case we will be using dirt and iron ore to craft a diamond.  This is an unreasonable recipe for the obvious balance reasons, but also due to the fact that none of these items need to interface with Mekanism's special recipe system; this simply serves as an example.  The intended recipe input is iron ore to the left of a block of dirt on a crafting grid.
+
+```java
+//Vanilla example (Minecraft 1.7.10)
+GameRegistry.addRecipe(new ItemStack(Items.diamond), new Object[] {"ID", 'I', "oreIron", 'D', Blocks.dirt});
+//Note the OreDictionary reference of iron ore.
+
+//Mekanism IMC example
+NBTTagCompound recipeCompound = new NBTTagCompound(); //The master tag compound that will be sent via IMC
+recipeCompound.setTag("result", new ItemStack(Items.diamond).writeToNBT(new NBTTagCompound())); //Crafting result tag, saved to the master tag
+
+NBTTagList input = new NBTTagList();
+
+NBTTagCompound com0 = new NBTTagCompound();
+com0.setString("pattern", "CS");
+input.appendTag(com0);
+
+NBTTagCompound com5 = new NBTTagCompound();
+com5.setString("character", "C");
+input.appendTag(com5);
+		
+NBTTagCompound com1 = new NBTTagCompound();
+com1.setTag("itemstack", new ItemStack(Blocks.cobblestone).writeToNBT(new NBTTagCompound()));
+input.appendTag(com1);
+		
+NBTTagCompound com4 = new NBTTagCompound();
+com4.setString("character", "S");
+input.appendTag(com4);
+		
+NBTTagCompound com2 = new NBTTagCompound();
+com2.setTag("itemstack", new ItemStack(Blocks.stone).writeToNBT(new NBTTagCompound()));
+input.appendTag(com2);
+		
+compound.setTag("input", input);
+FMLInterModComms.sendMessage("Mekanism", "ShapedMekanismRecipe", compound);
+```
 
 ### Conclusion
 Hopefully this explained in enough detail how to interact with Mekanism recipes by means of IMC messages. Please let me know if there are any issues with this page, I will update it as soon as I can if there are.
