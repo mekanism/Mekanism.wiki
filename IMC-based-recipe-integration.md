@@ -200,6 +200,9 @@ recipeCompound.setTag("input", inputTag); //Sets the input data to the master co
 FMLInterModComms.sendMessage("Mekanism", "ShapedMekanismRecipe", recipeCompound); //Sends the message to Mekanism
 ```
 
+**Shapeless recipes:**
+Shapeless recipes registrations are identical to that of shaped recipes, with the lack of patterns and character designations - simply send the IMC message as "ShapelessMekanismRecipe" instead of "ShapedMekanismRecipe."  Due to the similar nature of these processes, an example is not provided.
+
 ### Conclusion
 Hopefully this explained in enough detail how to interact with Mekanism recipes by means of IMC messages. Please let me know if there are any issues with this page, I will update it as soon as I can if there are.
 
