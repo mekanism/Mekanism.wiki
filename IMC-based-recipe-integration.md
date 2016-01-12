@@ -124,6 +124,36 @@ This snippet of code will send a Pressurized Reaction Chamber Recipe to Mekanism
 ### Removing a recipe (v8.1.6 or later)
 Recipe removal is super easy, too.  For the recipe you want to remove, use the same process as above, but simply append "Remove" to the beginning of the message key.  For example, if I wanted to remove an Enrichment Chamber recipe, the key would be "RemoveEnrichmentChamberRecipe" (alongside with the NBT-packaged data representing the input and output).
 
+### Removing a crafting recipe (v8.1.9 or later)
+Mekanism supports interaction with its crafting recipes as well as its machine recipes.  Recipe removal is exceptionally easy on your end; simply provide the item or block you wish to disable crafting for, and Mekanism will remove all shaped and shapeless crafting recipes that are capable of crafting it.  You may consider using this functionality if you wish to disable recipes for certain Mekanism blocks or items.
+
+The removal of a crafting recipe is very simple.  The IMC message name is "RemoveMekanismRecipes" - as mentioned previously, this will remove all crafting recipes for the item specified in the message's associated NBT data.  There are several options for specifying this item.  The first (and easiest) method involves saving an ItemStack directly to the NBT data under an embedded compound tag with the key of "itemstack".  Below is an example of this, using an ItemStack of a Mekanism machine (defined as 'machineStack', you would need to retrieve this first):
+
+```java
+NBTTagCompound itemTag = new NBTTagCompound();
+itemTag.setTag("itemstack", machineStack.writeToNBT(new NBTTagCompound());
+```
+
+* Note that you can retrieve ItemStacks of Mekanism items and blocks through the handy "ItemRetriever" class in the MDK package. *
+
+It is also possible to define an item or block simply by using its in-game name (with an optional metadata value as well). Below is an example of this, referencing the Osmium Compressor ('MachineBlock', metadata value of 1):
+
+```java
+NBTTagCompound itemTag = new NBTTagCompound();
+itemTag.setString("blockname", "Mekanism:MachineBlock");
+itemTag.setInteger("meta", 1);
+```
+
+* If you wish to define an item, simply replace "blockname" with "itemname". *
+
+Now that we have defined the item or block in an NBT compound, we can simply send the message to Mekanism.  Example below:
+
+```java
+FMLInterModComms.sendMessage("Mekanism", "RemoveMekanismRecipes", itemTag);
+```
+
+### Adding a crafting recipe
+
 ### Conclusion
 Hopefully this explained in enough detail how to interact with Mekanism recipes by means of IMC messages. Please let me know if there are any issues with this page, I will update it as soon as I can if there are.
 
