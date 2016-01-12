@@ -172,30 +172,32 @@ GameRegistry.addRecipe(new ItemStack(Items.diamond), new Object[] {"ID", 'I', "o
 NBTTagCompound recipeCompound = new NBTTagCompound(); //The master tag compound that will be sent via IMC
 recipeCompound.setTag("result", new ItemStack(Items.diamond).writeToNBT(new NBTTagCompound())); //Crafting result tag, saved to the master tag
 
-NBTTagList input = new NBTTagList();
+NBTTagList inputTag = new NBTTagList(); //The tag list that will contain all input data - this will be saved to the master tag
 
-NBTTagCompound com0 = new NBTTagCompound();
-com0.setString("pattern", "CS");
-input.appendTag(com0);
+NBTTagCompound patternTag = new NBTTagCompound(); //The string representing the character representation of this recipe
+patternTag.setString("pattern", "ID"); //All pattern tags must be defined with the key of "pattern"
+inputTag.appendTag(patternTag);
+//Note that you would add additional pattern tags to the input list if your recipe requires multiple rows of the crafting grid
 
-NBTTagCompound com5 = new NBTTagCompound();
-com5.setString("character", "C");
-input.appendTag(com5);
+NBTTagCompound ironPatternTag = new NBTTagCompound(); //The character designation of 'I'
+ironPatternTag.setString("character", "I"); //Must be defined with with the key of "character"
+//Saved as a string due to NBT not supporting characters (will error if the provided string has a length greater than 1)
+inputTag.appendTag(ironPatternTag);
 		
-NBTTagCompound com1 = new NBTTagCompound();
-com1.setTag("itemstack", new ItemStack(Blocks.cobblestone).writeToNBT(new NBTTagCompound()));
-input.appendTag(com1);
+NBTTagCompound ironTag = new NBTTagCompound(); //The OreDictionary registration of iron ore, immediately following the character designation
+ironTag.setString("oredict", "oreIron"); //Note that OreDictionary registrations must have a key of "oredict"
+inputTag.appendTag(ironTag);
 		
-NBTTagCompound com4 = new NBTTagCompound();
-com4.setString("character", "S");
-input.appendTag(com4);
+NBTTagCompound dirtPatternTag = new NBTTagCompound(); //The character designation of 'D'
+dirtPatternTag.setString("character", "D"); //Again, saved as a string
+inputTag.appendTag(dirtPatternTag);
 		
-NBTTagCompound com2 = new NBTTagCompound();
-com2.setTag("itemstack", new ItemStack(Blocks.stone).writeToNBT(new NBTTagCompound()));
-input.appendTag(com2);
+NBTTagCompound dirtTag = new NBTTagCompound(); //An ItemStack of dirt, again immediately following the character designation
+dirtTag.setTag("itemstack", new ItemStack(Blocks.dirt).writeToNBT(new NBTTagCompound())); //ItemStacks must be saved to a nested NBTTagCompound with a key of "itemstack"
+inputTag.appendTag(dirtTag);
 		
-compound.setTag("input", input);
-FMLInterModComms.sendMessage("Mekanism", "ShapedMekanismRecipe", compound);
+recipeCompound.setTag("input", inputTag); //Sets the input data to the master compound tag
+FMLInterModComms.sendMessage("Mekanism", "ShapedMekanismRecipe", recipeCompound); //Sends the message to Mekanism
 ```
 
 ### Conclusion
