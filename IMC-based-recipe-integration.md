@@ -134,7 +134,7 @@ NBTTagCompound itemTag = new NBTTagCompound();
 itemTag.setTag("itemstack", machineStack.writeToNBT(new NBTTagCompound());
 ```
 
-* Note that you can retrieve ItemStacks of Mekanism items and blocks through the handy "ItemRetriever" class in the MDK package. *
+*Note that you can retrieve ItemStacks of Mekanism items and blocks through the handy "ItemRetriever" class in the MDK package.*
 
 It is also possible to define an item or block simply by using its in-game name (with an optional metadata value as well). Below is an example of this, referencing the Osmium Compressor ('MachineBlock', metadata value of 1):
 
@@ -144,7 +144,7 @@ itemTag.setString("blockname", "Mekanism:MachineBlock");
 itemTag.setInteger("meta", 1);
 ```
 
-* If you wish to define an item, simply replace "blockname" with "itemname". *
+*If you wish to define an item, simply replace "blockname" with "itemname".*
 
 Now that we have defined the item or block in an NBT compound, we can simply send the message to Mekanism.  Example below:
 
