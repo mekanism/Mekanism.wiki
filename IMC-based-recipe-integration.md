@@ -97,6 +97,20 @@ Keys:
 * *itemOutput:* an ItemStack, saved in its own NBTTagCompound, representing the item output of the recipe
 * *gasOutput:* a GasStack, saved in its own NBTTagCompound, representing the gas output of the recipe
 
+### Extra Tags
+Some machines require a bit of additional information in order to properly register their recipes. These exceptions, and their corresponding tags, are listed below.
+
+**Pressurized Reaction Chamber**:
+
+Keys:
+* *extraEnergy:* a double, saved in the main NBTTagCompound, representing the amount of extra energy needed per tick when processing an ingredient
+* *duration:* an int, saved in the main NBTTagCompound, representing the ticks needed to run a single operation (without upgrades)
+
+**Electrolytic Separator**:
+
+Keys:
+* *energyUsage:* a double, saved in the main NBTTagCompound, representing the amount of energy needed to process one unit of the ingredient
+
 ### Adding the recipe
 Once you have decided which input and output types you need for the recipe you intend to create, you need to find the "recipe ID" of the machine you want to add the recipe to. Usually, this is just the machine's name with no spaces or punctuation with "Recipe" appended to the end, but there are a few exceptions.
 
@@ -114,6 +128,11 @@ recipeTag.setTag("gasInput", new GasStack(GasRegistry.getGas("oxygen"), 1000).wr
 
 recipeTag.setTag("itemOutput", new ItemStack(Items.diamond).writeToNBT(new NBTTagCompound());
 recipeTag.setTag("gasOutput", new GasStack(GasRegistry.getGas("hydrogen"), 1000).write(new NBTTagCompound());
+
+//Extra tags implementation
+recipeTag.setDouble("extraEnergy", 50); //Require 50 additional joules of energy per tick
+recipeTag.setInteger("duration", 200); //The operation will last 200 ticks without upgrades
+
 FMLInterModComms.sendMessage("Mekanism", "PressurizedReactionChamberRecipe", recipeTag);
 ```
 
