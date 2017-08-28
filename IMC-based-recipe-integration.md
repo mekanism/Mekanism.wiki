@@ -143,7 +143,7 @@ This snippet of code will send a Pressurized Reaction Chamber Recipe to Mekanism
 ### Removing a recipe (v8.1.6 or later)
 Recipe removal is super easy, too.  For the recipe you want to remove, use the same process as above, but simply append "Remove" to the beginning of the message key.  For example, if I wanted to remove an Enrichment Chamber recipe, the key would be "RemoveEnrichmentChamberRecipe" (alongside with the NBT-packaged data representing the input and output).
 
-### Removing a crafting recipe (v8.1.9 or later)
+### Removing a crafting recipe (v8.1.9 or later and before v9.4.0)
 Mekanism supports interaction with its crafting recipes as well as its machine recipes.  Recipe removal is exceptionally easy on your end; simply provide the item or block you wish to disable crafting for, and Mekanism will remove all shaped and shapeless crafting recipes that are capable of crafting it.  You may consider using this functionality if you wish to disable recipes for certain Mekanism blocks or items.
 
 The removal of a crafting recipe is very simple.  The IMC message name is "RemoveMekanismRecipes" - as mentioned previously, this will remove all crafting recipes for the item specified in the message's associated NBT data.  There are several options for specifying this item.  The first (and easiest) method involves saving an ItemStack directly to the NBT data under an embedded compound tag with the key of "itemstack".  Below is an example of this, using an ItemStack of a Mekanism machine (defined as 'machineStack', you would need to retrieve this first):
@@ -172,7 +172,7 @@ Now that we have defined the item or block in an NBT compound, we can simply sen
 FMLInterModComms.sendMessage("Mekanism", "RemoveMekanismRecipes", itemTag);
 ```
 
-### Adding a crafting recipe
+### Adding a crafting recipe (before v9.4.0)
 Mekanism supports the use of IMC to add special shaped and shapeless Mekanism recipes to the recipe list.  Special recipes are used to transfer energy and other data between crafting inputs and results; if this doesn't apply to your item or block, simply using default Minecraft crafting should work fine.  However, if your item needs this functionality in its recipes, this tool could come in handy!
 
 Unlike the removal of recipes, adding Mekanism recipes to the recipe list is fairly complex.  You will be required to obtain ItemStack instances of all the inputs and the output of the recipe beforehand - I suggest using my "ItemRetriever" tool in the MDK package if you need to access Mekanism items or blocks.  You also will need to specify whether or not you are adding a shaped or shapeless crafting recipe; the processes for adding each are slightly different.  If you do something wrong, I've added a good few descriptive error printouts to the parsing algorithms that you can read in the console.
