@@ -164,3 +164,7 @@ Multi infusion stack ingredients let you specify multiple possible simpler infus
   INFUSION_STACK_INGREDIENT
 ]
 ```
+
+#### Floating Longs
+
+Floating Longs are numbers with up to four decimals between zero and `18,446,744,073,709,551,615.9999` (do not include the commas)
