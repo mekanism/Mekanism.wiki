@@ -1,4 +1,4 @@
-### Chemical Infuser
+## Chemical Infuser
 ```json
 {
   "type": "mekanism:chemical_infusing",
@@ -8,7 +8,7 @@
 }
 ```
 
-### Combiner
+## Combiner
 ```json
 {
   "type": "mekanism:combining",
@@ -18,7 +18,7 @@
 }
 ```
 
-### Electrolytic Separator
+## Electrolytic Separator
 ```json
 {
   "type": "mekanism:separating",
@@ -31,7 +31,7 @@
 
 `energyMultiplier` is an optional key that is multiplied by the configured hydrogen separating energy cost. This value defaults to one, and must be greater than or equal to one.
 
-### Chemical Washer
+## Chemical Washer
 ```json
 {
   "type": "mekanism:washing",
@@ -41,7 +41,7 @@
 }
 ```
 
-### Thermal Evaporation Tower
+## Thermal Evaporation Tower
 ```json
 {
   "type": "mekanism:evaporating",
@@ -50,7 +50,7 @@
 }
 ```
 
-### Solar Neutron Activator
+## Solar Neutron Activator
 ```json
 {
   "type": "mekanism:activating",
@@ -59,7 +59,7 @@
 }
 ```
 
-### Crystallizing
+## Crystallizing
 ```json
 {
   "type": "mekanism:crystallizing",
@@ -68,7 +68,7 @@
 }
 ```
 
-### Chemical Dissolution
+## Chemical Dissolution
 ```json
 {
   "type": "mekanism:dissolution",
@@ -78,7 +78,7 @@
 }
 ```
 
-### Compressing
+## Compressing
 ```json
 {
   "type": "mekanism:compressing",
@@ -88,7 +88,7 @@
 }
 ```
 
-### Purification Chamber
+## Purification Chamber
 ```json
 {
   "type": "mekanism:purifying",
@@ -98,7 +98,7 @@
 }
 ```
 
-### Chemical Injection Chamber
+## Chemical Injection Chamber
 ```json
 {
   "type": "mekanism:injecting",
@@ -108,7 +108,7 @@
 }
 ```
 
-### Item to Energy Conversion
+## Item to Energy Conversion
 ```json
 {
   "type": "mekanism:energy_conversion",
@@ -117,7 +117,7 @@
 }
 ```
 
-### Item to Gas Conversion
+## Item to Gas Conversion
 ```json
 {
   "type": "mekanism:gas_conversion",
@@ -126,7 +126,7 @@
 }
 ```
 
-### Oxidizing
+## Oxidizing
 ```json
 {
   "type": "mekanism:oxidizing",
@@ -135,7 +135,7 @@
 }
 ```
 
-### Item to Infuse Type Conversion
+## Item to Infuse Type Conversion
 ```json
 {
   "type": "mekanism:infusion_conversion",
@@ -144,7 +144,7 @@
 }
 ```
 
-### Crushing
+## Crushing
 ```json
 {
   "type": "mekanism:crushing",
@@ -153,7 +153,7 @@
 }
 ```
 
-### Enriching
+## Enriching
 ```json
 {
   "type": "mekanism:enriching",
@@ -162,7 +162,7 @@
 }
 ```
 
-### Smelting
+## Smelting
 
 Mekanim's Energized Smelter is able to look at the normal smelting recipe list as well as this secondary list (for cases where you may want stacked inputs or just not want the vanilla furnace to be able to smelt it)
 
@@ -174,7 +174,7 @@ Mekanim's Energized Smelter is able to look at the normal smelting recipe list a
 }
 ```
 
-### Metallurgic Infusing
+## Metallurgic Infusing
 ```json
 {
   "type": "mekanism:metallurgic_infusing",
@@ -184,7 +184,7 @@ Mekanim's Energized Smelter is able to look at the normal smelting recipe list a
 }
 ```
 
-### Pressurized Reaction Chamber
+## Pressurized Reaction Chamber
 ```json
 {
   "type": "mekanism:reaction",
@@ -203,7 +203,7 @@ Mekanim's Energized Smelter is able to look at the normal smelting recipe list a
 At least one output either `itemOutput` or `gasOutput` is required. If you only want the recipe to have one output type, you should just omit the line for the type you do not want.
 
 
-### Rotary Condensentrator
+## Rotary Condensentrator
 ```json
 {
   "type": "mekanism:rotary",
@@ -217,7 +217,7 @@ At least one output either `itemOutput` or `gasOutput` is required. If you only 
 At least one conversion direction is required: `fluidInput` to `gasOutput` or `gasInput` to `fluidOutput`. Most Mekanism rotary condensentrator recipes have both directions included but properly support recipes that go in only one direction.
 
 
-### Sawing
+## Sawing
 ```json
 {
   "type": "mekanism:sawing",
