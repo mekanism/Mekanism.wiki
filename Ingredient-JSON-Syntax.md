@@ -1,8 +1,8 @@
-## Item Stack Ingredient
+# Item Stack Ingredient
 
 By default there are two types of Item Stack Ingredients in Mekanism:
 
-### Ingredient
+## Ingredient
 
 The "basic" Ingredient type for Item Stack Ingredients is one of the most advanced and verbose ingredient types.
 
@@ -17,7 +17,7 @@ The "basic" Ingredient type for Item Stack Ingredients is one of the most advanc
 
 Valid values for INGREDIENT are the serialization of any Ingredient.
 
-#### Item
+### Item
 
 ```json
 {
@@ -25,7 +25,7 @@ Valid values for INGREDIENT are the serialization of any Ingredient.
 }
 ```
 
-#### Item (with nbt)
+### Item (with nbt)
 
 ```json
 {
@@ -35,7 +35,7 @@ Valid values for INGREDIENT are the serialization of any Ingredient.
 }
 ```
 
-#### Tag
+### Tag
 
 ```json
 {
@@ -43,7 +43,7 @@ Valid values for INGREDIENT are the serialization of any Ingredient.
 }
 ```
 
-#### Ingredients
+### Ingredients
 
 ```json
 [
@@ -52,7 +52,7 @@ Valid values for INGREDIENT are the serialization of any Ingredient.
 ]
 ```
 
-### Multi
+## Multi
 
 Multi item stack ingredients let you specify multiple possible simpler item stack ingredient types. While you can nest multi item stack ingredients inside of other item stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
 
@@ -63,11 +63,11 @@ Multi item stack ingredients let you specify multiple possible simpler item stac
 ]
 ```
 
-## Fluid Stack Ingredient
+# Fluid Stack Ingredient
 
 By default there are three types of Fluid Stack Ingredients in Mekanism:
 
-### Fluid Stack
+## Fluid Stack
 
 ```json
 {
@@ -79,7 +79,7 @@ By default there are three types of Fluid Stack Ingredients in Mekanism:
 
 `nbt` is an optional key for specifying any NBT the Fluid Stack Ingredient has.
 
-### Tag
+## Tag
 
 ```json
 {
@@ -88,7 +88,7 @@ By default there are three types of Fluid Stack Ingredients in Mekanism:
 }
 ```
 
-### Multi
+## Multi
 
 Multi fluid stack ingredients let you specify multiple possible simpler fluid stack ingredient types. While you can nest multi fluid stack ingredients inside of other multi fluid stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
 
@@ -99,11 +99,11 @@ Multi fluid stack ingredients let you specify multiple possible simpler fluid st
 ]
 ```
 
-## Gas Stack Ingredient
+# Gas Stack Ingredient
 
 By default there are three types of Gas Stack Ingredients in Mekanism:
 
-### Gas Stack
+## Gas Stack
 
 ```json
 {
@@ -112,7 +112,7 @@ By default there are three types of Gas Stack Ingredients in Mekanism:
 }
 ```
 
-### Tag
+## Tag
 
 ```json
 {
@@ -121,7 +121,7 @@ By default there are three types of Gas Stack Ingredients in Mekanism:
 }
 ```
 
-### Multi
+## Multi
 
 Multi gas stack ingredients let you specify multiple possible simpler gas stack ingredient types. While you can nest multi gas stack ingredients inside of other gas stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
 
@@ -132,11 +132,11 @@ Multi gas stack ingredients let you specify multiple possible simpler gas stack 
 ]
 ```
 
-## Infusion Stack Ingredient
+# Infusion Stack Ingredient
 
 By default there are three types of Infusion Stack Ingredients in Mekanism:
 
-### Infusion Stack
+## Infusion Stack
 
 ```json
 {
@@ -145,7 +145,7 @@ By default there are three types of Infusion Stack Ingredients in Mekanism:
 }
 ```
 
-### Tag
+## Tag
 
 ```json
 {
@@ -154,7 +154,7 @@ By default there are three types of Infusion Stack Ingredients in Mekanism:
 }
 ```
 
-### Multi
+## Multi
 
 Multi infusion stack ingredients let you specify multiple possible simpler infusion stack ingredient types. While you can nest multi infusion stack ingredients inside of other infusion stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
 
@@ -165,6 +165,6 @@ Multi infusion stack ingredients let you specify multiple possible simpler infus
 ]
 ```
 
-## Floating Longs
+# Floating Longs
 
 Floating Longs are numbers with up to four decimals between zero and `18,446,744,073,709,551,615.9999` (do not include the commas)
