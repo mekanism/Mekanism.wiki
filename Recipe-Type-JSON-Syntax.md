@@ -86,19 +86,6 @@ Enriching recipes enrich items into another item inside of an enrichment chamber
 }
 ```
 
-## Electrolytic Separator
-```json
-{
-  "type": "mekanism:separating",
-  "input": FLUID_STACK_INGREDIENT,
-  "energyMultiplier": FLOATING_LONG,
-  "leftGasOutput": GAS_STACK,
-  "rightGasOutput": GAS_STACK
-}
-```
-
-`energyMultiplier` is an optional key that is multiplied by the configured hydrogen separating energy cost. This value defaults to one, and must be greater than or equal to one.
-
 ## Injecting
 
 Injecting recipes inject an item with a gas to produce another item inside of a chemical injection chamber or injecting factory.
@@ -113,6 +100,9 @@ Injecting recipes inject an item with a gas to produce another item inside of a 
 ```
 
 ## Item to Energy Conversion
+
+Item to Energy Conversion recipes allow for converting items directly into Joules in various machines/blocks. This is the recipe type used for converting redstone into energy when placed into the energy slot.
+
 ```json
 {
   "type": "mekanism:energy_conversion",
@@ -122,6 +112,9 @@ Injecting recipes inject an item with a gas to produce another item inside of a 
 ```
 
 ## Item to Gas Conversion
+
+Item to Gas Conversion recipes allow for converting items directly into gases in various machines that support it.
+
 ```json
 {
   "type": "mekanism:gas_conversion",
@@ -131,6 +124,9 @@ Injecting recipes inject an item with a gas to produce another item inside of a 
 ```
 
 ## Item to Infuse Type Conversion
+
+Item to Infuse Type Conversion recipes allow for converting items directly into infuse types in metallurgic infusers and infusing factories.
+
 ```json
 {
   "type": "mekanism:infusion_conversion",
@@ -213,6 +209,22 @@ At least one conversion direction is required: `fluidInput` to `gasOutput` or `g
 
 At least one output is required. This can be either `mainOutput` or `secondaryOutput` AND `secondaryChance`.
 `secondaryChance` must be a number greater than zero and at most one.
+
+## Separating
+
+Separating recipes separate a fluid into two gases. This takes place in the electrolytic separator.
+
+```json
+{
+  "type": "mekanism:separating",
+  "input": FLUID_STACK_INGREDIENT,
+  "energyMultiplier": FLOATING_LONG,
+  "leftGasOutput": GAS_STACK,
+  "rightGasOutput": GAS_STACK
+}
+```
+
+`energyMultiplier` is an optional key that is multiplied by the configured hydrogen separating energy cost. This value defaults to one, and must be greater than or equal to one.
 
 ## Smelting
 
