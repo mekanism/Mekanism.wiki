@@ -136,6 +136,9 @@ Item to Infuse Type Conversion recipes allow for converting items directly into 
 ```
 
 ## Metallurgic Infusing
+
+Metallurgic Infusing recipes infuse an item with an infuse type to produce another item. This takes place inside the metallurgic infuser and infusing factories.
+
 ```json
 {
   "type": "mekanism:metallurgic_infusing",
@@ -146,6 +149,9 @@ Item to Infuse Type Conversion recipes allow for converting items directly into 
 ```
 
 ## Oxidizing
+
+Oxidizing recipes oxidize items into gases inside of a chemical oxidizer.
+
 ```json
 {
   "type": "mekanism:oxidizing",
@@ -154,7 +160,27 @@ Item to Infuse Type Conversion recipes allow for converting items directly into 
 }
 ```
 
-## Pressurized Reaction Chamber
+## Purifying
+
+Purifying recipes purify an item with a gas to produce another item inside of the purification chamber and purifying factories.
+
+```json
+{
+  "type": "mekanism:purifying",
+  "itemInput": ITEM_STACK_INGREDIENT,
+  "gasInput": GAS_STACK_INGREDIENT,
+  "output": ITEM_STACK
+}
+```
+
+## Reaction
+
+Reaction recipes combine an item, gas, and fluid into an item and gas. At least one output either `itemOutput` or `gasOutput` is required. If you only want the recipe to have one output type, you should just omit the line for the type you do not want.
+
+`energyRequired` is an optional key that specifies how much "extra" energy this recipe requires. Defaults to zero
+
+`duration` is the duration in ticks it takes the recipe to complete. Must be greater than zero
+
 ```json
 {
   "type": "mekanism:reaction",
@@ -168,21 +194,10 @@ Item to Infuse Type Conversion recipes allow for converting items directly into 
 }
 ```
 
-`energyRequired` is an optional key that specifies how much "extra" energy this recipe requires. Defaults to zero
-`duration` is the duration in ticks it takes the recipe to complete. Must be greater than zero
-At least one output either `itemOutput` or `gasOutput` is required. If you only want the recipe to have one output type, you should just omit the line for the type you do not want.
+## Rotary
 
-## Purification Chamber
-```json
-{
-  "type": "mekanism:purifying",
-  "itemInput": ITEM_STACK_INGREDIENT,
-  "gasInput": GAS_STACK_INGREDIENT,
-  "output": ITEM_STACK
-}
-```
+Rotary recipes are used to convert gases to fluids and fluids to gases inside of a rotary condensentrator. At least one conversion direction is required: `fluidInput` to `gasOutput` or `gasInput` to `fluidOutput`. Most Mekanism rotary condensentrator recipes have both directions included but properly support recipes that go in only one direction.
 
-## Rotary Condensentrator
 ```json
 {
   "type": "mekanism:rotary",
@@ -193,10 +208,12 @@ At least one output either `itemOutput` or `gasOutput` is required. If you only 
 }
 ```
 
-At least one conversion direction is required: `fluidInput` to `gasOutput` or `gasInput` to `fluidOutput`. Most Mekanism rotary condensentrator recipes have both directions included but properly support recipes that go in only one direction.
-
-
 ## Sawing
+
+Sawing recipes allow for sawing an item into components of the item using a sawing factory. At least one output is required. This can be either `mainOutput` or `secondaryOutput` AND `secondaryChance`.
+
+`secondaryChance` must be a number greater than zero and at most one.
+
 ```json
 {
   "type": "mekanism:sawing",
@@ -206,9 +223,6 @@ At least one conversion direction is required: `fluidInput` to `gasOutput` or `g
   "secondaryChance": double
 }
 ```
-
-At least one output is required. This can be either `mainOutput` or `secondaryOutput` AND `secondaryChance`.
-`secondaryChance` must be a number greater than zero and at most one.
 
 ## Separating
 
