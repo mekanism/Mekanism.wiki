@@ -1,7 +1,15 @@
+## Activating
+Activating recipes use the sun to "activate neutrons" inside of a gas and convert it into another gas inside of the solar neutron activator.
+```json
+{
+  "type": "mekanism:activating",
+  "input": GAS_STACK_INGREDIENT,
+  "output": GAS_STACK
+}
+```
+
 ## Chemical Dissolution
-
 Chemical Dissolution recipes take a gas and an item in a chemical dissolution chamber to produce a gas output.
-
 ```json
 {
   "type": "mekanism:dissolution",
@@ -12,9 +20,7 @@ Chemical Dissolution recipes take a gas and an item in a chemical dissolution ch
 ```
 
 ## Chemical Infusing
-
 Chemical Infusing recipes combine two gases into another gas inside of a chemical infuser.
-
 ```json
 {
   "type": "mekanism:chemical_infusing",
@@ -25,9 +31,7 @@ Chemical Infusing recipes combine two gases into another gas inside of a chemica
 ```
 
 ## Combining
-
 Combining recipes combine multiple items into a new item. This takes place in the combiner and combining factories.
-
 ```json
 {
   "type": "mekanism:combining",
@@ -38,9 +42,7 @@ Combining recipes combine multiple items into a new item. This takes place in th
 ```
 
 ## Compressing
-
 Compressing recipes compress a gas with an item producing another item. This takes place in the osmium compressor and compressing factories.
-
 ```json
 {
   "type": "mekanism:compressing",
@@ -51,9 +53,7 @@ Compressing recipes compress a gas with an item producing another item. This tak
 ```
 
 ## Crushing
-
 Crushing recipes crush an item into another item. This takes place inside of the crusher and crushing factories.
-
 ```json
 {
   "type": "mekanism:crushing",
@@ -63,9 +63,7 @@ Crushing recipes crush an item into another item. This takes place inside of the
 ```
 
 ## Crystallizing
-
 Crystallizing recipes crystallize a gas into an item inside of a chemical crystallizer.
-
 ```json
 {
   "type": "mekanism:crystallizing",
@@ -75,9 +73,7 @@ Crystallizing recipes crystallize a gas into an item inside of a chemical crysta
 ```
 
 ## Enriching
-
 Enriching recipes enrich items into another item inside of an enrichment chamber or enriching factories.
-
 ```json
 {
   "type": "mekanism:enriching",
@@ -86,10 +82,18 @@ Enriching recipes enrich items into another item inside of an enrichment chamber
 }
 ```
 
+## Evaporating
+Evaporating recipes allow one fluid to evaporate into another fluid inside of a Thermal Evaporation Tower.
+```json
+{
+  "type": "mekanism:evaporating",
+  "input": FLUID_STACK_INGREDIENT,
+  "output": FLUID_STACK
+}
+```
+
 ## Injecting
-
 Injecting recipes inject an item with a gas to produce another item inside of a chemical injection chamber or injecting factory.
-
 ```json
 {
   "type": "mekanism:injecting",
@@ -100,9 +104,7 @@ Injecting recipes inject an item with a gas to produce another item inside of a 
 ```
 
 ## Item to Energy Conversion
-
 Item to Energy Conversion recipes allow for converting items directly into Joules in various machines/blocks. This is the recipe type used for converting redstone into energy when placed into the energy slot.
-
 ```json
 {
   "type": "mekanism:energy_conversion",
@@ -112,9 +114,7 @@ Item to Energy Conversion recipes allow for converting items directly into Joule
 ```
 
 ## Item to Gas Conversion
-
 Item to Gas Conversion recipes allow for converting items directly into gases in various machines that support it.
-
 ```json
 {
   "type": "mekanism:gas_conversion",
@@ -124,9 +124,7 @@ Item to Gas Conversion recipes allow for converting items directly into gases in
 ```
 
 ## Item to Infuse Type Conversion
-
 Item to Infuse Type Conversion recipes allow for converting items directly into infuse types in metallurgic infusers and infusing factories.
-
 ```json
 {
   "type": "mekanism:infusion_conversion",
@@ -136,9 +134,7 @@ Item to Infuse Type Conversion recipes allow for converting items directly into 
 ```
 
 ## Metallurgic Infusing
-
 Metallurgic Infusing recipes infuse an item with an infuse type to produce another item. This takes place inside the metallurgic infuser and infusing factories.
-
 ```json
 {
   "type": "mekanism:metallurgic_infusing",
@@ -149,9 +145,7 @@ Metallurgic Infusing recipes infuse an item with an infuse type to produce anoth
 ```
 
 ## Oxidizing
-
 Oxidizing recipes oxidize items into gases inside of a chemical oxidizer.
-
 ```json
 {
   "type": "mekanism:oxidizing",
@@ -161,9 +155,7 @@ Oxidizing recipes oxidize items into gases inside of a chemical oxidizer.
 ```
 
 ## Purifying
-
 Purifying recipes purify an item with a gas to produce another item inside of the purification chamber and purifying factories.
-
 ```json
 {
   "type": "mekanism:purifying",
@@ -174,7 +166,6 @@ Purifying recipes purify an item with a gas to produce another item inside of th
 ```
 
 ## Reaction
-
 Reaction recipes combine an item, gas, and fluid into an item and gas. At least one output either `itemOutput` or `gasOutput` is required. If you only want the recipe to have one output type, you should just omit the line for the type you do not want.
 
 `energyRequired` is an optional key that specifies how much "extra" energy this recipe requires. Defaults to zero
@@ -195,9 +186,7 @@ Reaction recipes combine an item, gas, and fluid into an item and gas. At least 
 ```
 
 ## Rotary
-
 Rotary recipes are used to convert gases to fluids and fluids to gases inside of a rotary condensentrator. At least one conversion direction is required: `fluidInput` to `gasOutput` or `gasInput` to `fluidOutput`. Most Mekanism rotary condensentrator recipes have both directions included but properly support recipes that go in only one direction.
-
 ```json
 {
   "type": "mekanism:rotary",
@@ -209,7 +198,6 @@ Rotary recipes are used to convert gases to fluids and fluids to gases inside of
 ```
 
 ## Sawing
-
 Sawing recipes allow for sawing an item into components of the item using a sawing factory. At least one output is required. This can be either `mainOutput` or `secondaryOutput` AND `secondaryChance`.
 
 `secondaryChance` must be a number greater than zero and at most one.
@@ -225,8 +213,9 @@ Sawing recipes allow for sawing an item into components of the item using a sawi
 ```
 
 ## Separating
-
 Separating recipes separate a fluid into two gases. This takes place in the electrolytic separator.
+
+`energyMultiplier` is an optional key that is multiplied by the configured hydrogen separating energy cost. This value defaults to one, and must be greater than or equal to one.
 
 ```json
 {
@@ -238,12 +227,8 @@ Separating recipes separate a fluid into two gases. This takes place in the elec
 }
 ```
 
-`energyMultiplier` is an optional key that is multiplied by the configured hydrogen separating energy cost. This value defaults to one, and must be greater than or equal to one.
-
 ## Smelting
-
 Mekanim's Energized Smelter is able to look at the normal smelting recipe list as well as this secondary list (for cases where you may want stacked inputs or just not want the vanilla furnace to be able to smelt it)
-
 ```json
 {
   "type": "mekanism:smelting",
@@ -252,28 +237,8 @@ Mekanim's Energized Smelter is able to look at the normal smelting recipe list a
 }
 ```
 
-## Solar Neutron Activator
-```json
-{
-  "type": "mekanism:activating",
-  "input": GAS_STACK_INGREDIENT,
-  "output": GAS_STACK
-}
-```
-
-## Thermal Evaporation Tower
-```json
-{
-  "type": "mekanism:evaporating",
-  "input": FLUID_STACK_INGREDIENT,
-  "output": FLUID_STACK
-}
-```
-
 ## Washing
-
 Washing recipes wash a gas with a fluid to produce a "clean" gas inside of the chemical washer.
-
 ```json
 {
   "type": "mekanism:washing",
