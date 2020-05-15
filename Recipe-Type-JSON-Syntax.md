@@ -1,4 +1,7 @@
 ## Chemical Dissolution
+
+Chemical Dissolution recipes take a gas and an item in a chemical dissolution chamber to produce a gas output.
+
 ```json
 {
   "type": "mekanism:dissolution",
@@ -8,7 +11,10 @@
 }
 ```
 
-## Chemical Infuser
+## Chemical Infusing
+
+Chemical Infusing recipes combine two gases into another gas inside of a chemical infuser.
+
 ```json
 {
   "type": "mekanism:chemical_infusing",
@@ -18,27 +24,10 @@
 }
 ```
 
-## Chemical Injection Chamber
-```json
-{
-  "type": "mekanism:injecting",
-  "itemInput": ITEM_STACK_INGREDIENT,
-  "gasInput": GAS_STACK_INGREDIENT,
-  "output": ITEM_STACK
-}
-```
+## Combining
 
-## Chemical Washer
-```json
-{
-  "type": "mekanism:washing",
-  "fluidInput": FLUID_STACK_INGREDIENT,
-  "gasInput": GAS_STACK_INGREDIENT,
-  "output": GAS_STACK
-}
-```
+Combining recipes combine multiple items into a new item. This takes place in the combiner and combining factories.
 
-## Combiner
 ```json
 {
   "type": "mekanism:combining",
@@ -49,6 +38,9 @@
 ```
 
 ## Compressing
+
+Compressing recipes compress a gas with an item producing another item. This takes place in the osmium compressor and compressing factories.
+
 ```json
 {
   "type": "mekanism:compressing",
@@ -59,6 +51,9 @@
 ```
 
 ## Crushing
+
+Crushing recipes crush an item into another item. This takes place inside of the crusher and crushing factories.
+
 ```json
 {
   "type": "mekanism:crushing",
@@ -68,6 +63,9 @@
 ```
 
 ## Crystallizing
+
+Crystallizing recipes crystallize a gas into an item inside of a chemical crystallizer.
+
 ```json
 {
   "type": "mekanism:crystallizing",
@@ -77,6 +75,9 @@
 ```
 
 ## Enriching
+
+Enriching recipes enrich items into another item inside of an enrichment chamber or enriching factories.
+
 ```json
 {
   "type": "mekanism:enriching",
@@ -97,6 +98,19 @@
 ```
 
 `energyMultiplier` is an optional key that is multiplied by the configured hydrogen separating energy cost. This value defaults to one, and must be greater than or equal to one.
+
+## Injecting
+
+Injecting recipes inject an item with a gas to produce another item inside of a chemical injection chamber or injecting factory.
+
+```json
+{
+  "type": "mekanism:injecting",
+  "itemInput": ITEM_STACK_INGREDIENT,
+  "gasInput": GAS_STACK_INGREDIENT,
+  "output": ITEM_STACK
+}
+```
 
 ## Item to Energy Conversion
 ```json
@@ -227,5 +241,18 @@ Mekanim's Energized Smelter is able to look at the normal smelting recipe list a
   "type": "mekanism:evaporating",
   "input": FLUID_STACK_INGREDIENT,
   "output": FLUID_STACK
+}
+```
+
+## Washing
+
+Washing recipes wash a gas with a fluid to produce a "clean" gas inside of the chemical washer.
+
+```json
+{
+  "type": "mekanism:washing",
+  "fluidInput": FLUID_STACK_INGREDIENT,
+  "gasInput": GAS_STACK_INGREDIENT,
+  "output": GAS_STACK
 }
 ```
