@@ -1,7 +1,7 @@
 # Recipe JSONs
 
-[Recipe Types](https://github.com/mekanism/Mekanism/wiki/General-syntax-for-various-recipe-types)
+[Recipe Types](https://github.com/mekanism/Mekanism/wiki/Recipe-Type-JSON-Syntax)
 
-[Ingredient formatting](https://github.com/mekanism/Mekanism/wiki/Syntax-for-ingredients)
+[Ingredient formatting](https://github.com/mekanism/Mekanism/wiki/Ingredient-JSON-Syntax)
 
-[Stack formatting](https://github.com/mekanism/Mekanism/wiki/General-syntax-of-stacks)
+[Stack formatting](https://github.com/mekanism/Mekanism/wiki/Stack-JSON-Syntax)
