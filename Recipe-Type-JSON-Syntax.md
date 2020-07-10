@@ -8,8 +8,28 @@ Activating recipes use the sun to "activate neutrons" inside of a gas and conver
 }
 ```
 
+## Centrifuging
+As of V10, the Isotopic Centrifuge is able to use a centrifugal force to separate a gas into another gas.
+```json
+{
+  "type": "mekanism:centrifuging",
+  "input": GAS_STACK_INGREDIENT,
+  "output": GAS_STACK
+}
+```
+
 ## Chemical Dissolution
-Chemical Dissolution recipes take a gas and an item in a chemical dissolution chamber to produce a gas output.
+Chemical Dissolution recipes take a gas and an item in a chemical dissolution chamber to produce a chemical output.
+```json
+{
+  "type": "mekanism:dissolution",
+  "itemInput": ITEM_STACK_INGREDIENT,
+  "gasInput": GAS_STACK_INGREDIENT,
+  "output": BOXED_CHEMICAL_STACK
+}
+```
+
+In 1.15 the syntax was:
 ```json
 {
   "type": "mekanism:dissolution",
@@ -64,6 +84,16 @@ Crushing recipes crush an item into another item. This takes place inside of the
 
 ## Crystallizing
 Crystallizing recipes crystallize a gas into an item inside of a chemical crystallizer.
+```json
+{
+  "type": "mekanism:crystallizing",
+  "chemicalType": CHEMICAL_TYPE,
+  "input": CHEMICAL_STACK_INGREDIENT,
+  "output": ITEM_STACK
+}
+```
+
+In 1.15 the syntax was:
 ```json
 {
   "type": "mekanism:crystallizing",
@@ -141,6 +171,21 @@ Metallurgic Infusing recipes infuse an item with an infuse type to produce anoth
   "itemInput": ITEM_STACK_INGREDIENT,
   "infusionInput": INFUSION_STACK_INGREDIENT,
   "output": ITEM_STACK
+}
+```
+
+## Nucleosynthesizing
+As of V10, the Antiprotonic Nucleosynthesizer can use a gas and mass amounts of energy to convert items into other items.
+
+`duration` is the duration in ticks it takes the recipe to complete. Must be greater than zero
+
+```json
+{
+  "type": "mekanism:nucleosynthesizing",
+  "itemInput": ITEM_STACK_INGREDIENT,
+  "gasInput": GAS_STACK_INGREDIENT,
+  "output": ITEM_STACK,
+  "duration": int
 }
 ```
 
@@ -238,7 +283,17 @@ Mekanim's Energized Smelter is able to look at the normal smelting recipe list a
 ```
 
 ## Washing
-Washing recipes wash a gas with a fluid to produce a "clean" gas inside of the chemical washer.
+Washing recipes wash a "dirty" slurry with a fluid to produce a "clean" slurry inside of the chemical washer.
+```json
+{
+  "type": "mekanism:washing",
+  "fluidInput": FLUID_STACK_INGREDIENT,
+  "slurryInput": SLURRY_STACK_INGREDIENT,
+  "output": SLURRY_STACK
+}
+```
+
+In 1.15 the syntax was:
 ```json
 {
   "type": "mekanism:washing",
