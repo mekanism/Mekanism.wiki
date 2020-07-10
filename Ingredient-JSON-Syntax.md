@@ -165,6 +165,74 @@ Multi infusion stack ingredients let you specify multiple possible simpler infus
 ]
 ```
 
+# Slurry Stack Ingredient
+
+By default there are three types of Slurry Stack Ingredients in Mekanism:
+
+## Slurry Stack
+
+```json
+{
+  "slurry": REGISTRY_NAME,
+  "amount": long
+}
+```
+
+## Tag
+
+```json
+{
+  "tag": SLURRY_TAG,
+  "amount": long
+}
+```
+
+## Multi
+
+Multi slurry stack ingredients let you specify multiple possible simpler slurry stack ingredient types. While you can nest multi slurry stack ingredients inside of other slurry stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
+
+```json
+[
+  SLURRY_STACK_INGREDIENT,
+  SLURRY_STACK_INGREDIENT
+]
+```
+
+# Pigment Stack Ingredient
+
+Currently Pigment's are not addded by anything in Mekanism, but we mention them here anyways.
+
+By default there are three types of Pigment Stack Ingredients in Mekanism:
+
+## Pigment Stack
+
+```json
+{
+  "pigment": REGISTRY_NAME,
+  "amount": long
+}
+```
+
+## Tag
+
+```json
+{
+  "tag": PIGMENT_TAG,
+  "amount": long
+}
+```
+
+## Multi
+
+Multi pigment stack ingredients let you specify multiple possible simpler pigment stack ingredient types. While you can nest multi pigment stack ingredients inside of other pigment stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
+
+```json
+[
+  PIGMENT_STACK_INGREDIENT,
+  PIGMENT_STACK_INGREDIENT
+]
+```
+
 # Floating Longs
 
 Floating Longs are numbers with up to four decimals between zero and `18,446,744,073,709,551,615.9999` (do not include the commas)
