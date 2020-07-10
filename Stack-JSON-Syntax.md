@@ -39,3 +39,22 @@
   "amount": long
 }
 ```
+
+## Slurry Stack
+```json
+{
+  "slurry": REGISTRY_NAME,
+  "amount": long
+}
+```
+
+## Pigment Stack
+
+Currently Pigment's are not added by anything in Mekanism, but we mention them here anyways.
+
+```json
+{
+  "pigment": REGISTRY_NAME,
+  "amount": long
+}
+```
