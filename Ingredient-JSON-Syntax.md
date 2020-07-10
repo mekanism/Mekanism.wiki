@@ -200,7 +200,7 @@ Multi slurry stack ingredients let you specify multiple possible simpler slurry 
 
 # Pigment Stack Ingredient
 
-Currently Pigment's are not addded by anything in Mekanism, but we mention them here anyways.
+Currently Pigment's are not added by anything in Mekanism, but we mention them here anyways.
 
 By default there are three types of Pigment Stack Ingredients in Mekanism:
 
