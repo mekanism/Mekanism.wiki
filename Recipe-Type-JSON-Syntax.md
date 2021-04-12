@@ -83,7 +83,7 @@ Crushing recipes crush an item into another item. This takes place inside of the
 ```
 
 ## Crystallizing
-Crystallizing recipes crystallize a gas into an item inside of a chemical crystallizer.
+Crystallizing recipes crystallize a chemical into an item inside of a chemical crystallizer.
 ```json
 {
   "type": "mekanism:crystallizing",
