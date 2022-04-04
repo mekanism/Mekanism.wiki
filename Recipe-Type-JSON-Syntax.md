@@ -199,6 +199,38 @@ Oxidizing recipes oxidize items into gases inside of a chemical oxidizer.
 }
 ```
 
+## Painting
+As of V10.1, Painting recipes allow painting items with a given pigment inside of a painting machine to change them into another item.
+```json
+{
+  "type": "mekanism:painting",
+  "itemInput": ITEM_STACK_INGREDIENT,
+  "chemicalInput": PIGMENT_STACK_INGREDIENT,
+  "output": ITEM_STACK
+}
+```
+
+## Pigment Extracting
+As of V10.1, Pigment Extracting recipes allow extracting a pigment from an item inside of a pigment extractor.
+```json
+{
+  "type": "mekanism:pigment_extracting",
+  "input": ITEM_STACK_INGREDIENT,
+  "output": PIGMENT_STACK
+}
+```
+
+## Pigment Mixing
+As of V10.1, Pigment Mixing recipes combine two pigments into another pigment inside of a pigment mixer.
+```json
+{
+  "type": "mekanism:pigment_mixing",
+  "leftInput": PIGMENT_STACK_INGREDIENT,
+  "rightInput": PIGMENT_STACK_INGREDIENT,
+  "output": PIGMENT_STACK
+}
+```
+
 ## Purifying
 Purifying recipes purify an item with a (per tick) gas to produce another item inside of the purification chamber and purifying factories.
 ```json
