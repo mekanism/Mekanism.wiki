@@ -19,7 +19,7 @@ As of V10, the Isotopic Centrifuge is able to use a centrifugal force to separat
 ```
 
 ## Chemical Dissolution
-Chemical Dissolution recipes take a gas and an item in a chemical dissolution chamber to produce a chemical output.
+Chemical Dissolution recipes take a (per tick) gas and an item in a chemical dissolution chamber to produce a chemical output.
 ```json
 {
   "type": "mekanism:dissolution",
@@ -62,7 +62,7 @@ Combining recipes combine multiple items into a new item. This takes place in th
 ```
 
 ## Compressing
-Compressing recipes compress a gas with an item producing another item. This takes place in the osmium compressor and compressing factories.
+Compressing recipes compress a (per tick) gas with an item producing another item. This takes place in the osmium compressor and compressing factories.
 ```json
 {
   "type": "mekanism:compressing",
@@ -123,7 +123,7 @@ Evaporating recipes allow one fluid to evaporate into another fluid inside of a 
 ```
 
 ## Injecting
-Injecting recipes inject an item with a gas to produce another item inside of a chemical injection chamber or injecting factory.
+Injecting recipes inject an item with a (per tick) gas to produce another item inside of a chemical injection chamber or injecting factory.
 ```json
 {
   "type": "mekanism:injecting",
@@ -175,7 +175,7 @@ Metallurgic Infusing recipes infuse an item with an infuse type to produce anoth
 ```
 
 ## Nucleosynthesizing
-As of V10, the Antiprotonic Nucleosynthesizer can use a gas and mass amounts of energy to convert items into other items.
+As of V10, the Antiprotonic Nucleosynthesizer can use a (per tick) gas and mass amounts of energy to convert items into other items.
 
 `duration` is the duration in ticks it takes the recipe to complete. Must be greater than zero
 
@@ -200,7 +200,7 @@ Oxidizing recipes oxidize items into gases inside of a chemical oxidizer.
 ```
 
 ## Purifying
-Purifying recipes purify an item with a gas to produce another item inside of the purification chamber and purifying factories.
+Purifying recipes purify an item with a (per tick) gas to produce another item inside of the purification chamber and purifying factories.
 ```json
 {
   "type": "mekanism:purifying",
