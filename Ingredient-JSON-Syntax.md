@@ -165,6 +165,32 @@ Multi infusion stack ingredients let you specify multiple possible simpler infus
 ]
 ```
 
+# Pigment Stack Ingredient
+
+By default there are three types of Pigment Stack Ingredients in Mekanism:
+
+## Pigment Stack
+
+```json
+{
+  "pigment": REGISTRY_NAME,
+  "amount": long
+}
+```
+
+## Tag
+
+```json
+{
+  "tag": PIGMENT_TAG,
+  "amount": long
+}
+```
+
+## Multi
+
+Multi pigment stack ingredients let you specify multiple possible simpler pigment stack ingredient types. While you can nest multi pigment stack ingredients inside of other pigment stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
+
 # Slurry Stack Ingredient
 
 By default there are three types of Slurry Stack Ingredients in Mekanism:
@@ -197,34 +223,6 @@ Multi slurry stack ingredients let you specify multiple possible simpler slurry 
   SLURRY_STACK_INGREDIENT
 ]
 ```
-
-# Pigment Stack Ingredient
-
-Currently Pigment's are not added by anything in Mekanism, but we mention them here anyways.
-
-By default there are three types of Pigment Stack Ingredients in Mekanism:
-
-## Pigment Stack
-
-```json
-{
-  "pigment": REGISTRY_NAME,
-  "amount": long
-}
-```
-
-## Tag
-
-```json
-{
-  "tag": PIGMENT_TAG,
-  "amount": long
-}
-```
-
-## Multi
-
-Multi pigment stack ingredients let you specify multiple possible simpler pigment stack ingredient types. While you can nest multi pigment stack ingredients inside of other pigment stack ingredients it is recommended not to. Note: While the below example only shows two sub ingredients you can continue adding more.
 
 ```json
 [
