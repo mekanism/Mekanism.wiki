@@ -6,6 +6,7 @@
 
 [Stack formatting](https://github.com/mekanism/Mekanism/wiki/Stack-JSON-Syntax)
 
-# Misc
+# Custom Registry Objects
 
+[JsonThings](https://github.com/mekanism/Mekanism/wiki/JsonThings-Integration)
 [Robit Skins](https://github.com/mekanism/Mekanism/wiki/Robit-Skins)
