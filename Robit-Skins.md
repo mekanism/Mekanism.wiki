@@ -28,9 +28,9 @@ Both of these types require a `"textures"` block with the textures you want the 
   "<your_namespace>:<texture_name2>"
 ]
 ```
-Both types also support an optional `"customModel"` field that takes a resource location and specifies the location to look for the model at:
+Both types also support an optional `"custom_model"` field (in versions before 10.6.0, this was `"customModel"` instead) that takes a resource location and specifies the location to look for the model at:
 ```json
-"customModel": "<your_namespace>:<modelname>",
+"custom_model": "<your_namespace>:<modelname>",
 ```
 
 For the `advancement_based` Robit skins you must also specify the resource location of an advancement that will be checked for to see if a player has access to the skin. An example of this can be seen in our [Allay Robit skin](https://github.com/mekanism/Mekanism/blob/1.20.x/src/datagen/generated/mekanism/data/mekanism/mekanism/robit_skin/allay.json).
