@@ -73,6 +73,8 @@ Eg:
 
 ## "hidden"
 
+Note: This option has been removed in 1.21+ Please use the `c:hidden_from_recipe_viewers` tag instead.
+
 Defines if the chemical should be hidden from JEI and filled tanks in creative.
 
 Optional. Default: false (not hidden).
